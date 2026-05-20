@@ -1,0 +1,7 @@
+proxy_url: "http://your-proxy:port"
+categories:
+  - "molochnaya-produktsiya"
+  - "hlebobulochnye-izdeliya"
+output_file: "kuper_products.json"
+request_delay_ms: 2000
+headless: true

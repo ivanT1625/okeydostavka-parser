@@ -1,0 +1,21 @@
+services:
+  proxy:
+    image: 3proxy/3proxy:latest
+    container_name: okeydostavka-proxy
+    ports:
+      - "3128:3128"    # HTTP proxy
+      - "1080:1080"    # SOCKS5 proxy
+    volumes:
+      - ./proxy:/etc/3proxy:ro   # ← Монтируем конфиг (только для чтения)
+    read_only: true              # ← Безопасность: контейнер только для чтения
+    environment:
+      - PROXY_PORTS=3128
+      - SOCKS_PORTS=1080
+      - ALLOW=*        # ⚠️ Только для локальной разработки!
+    restart: unless-stopped
+    networks:
+      - parser-net
+
+networks:
+  parser-net:
+    driver: bridge
